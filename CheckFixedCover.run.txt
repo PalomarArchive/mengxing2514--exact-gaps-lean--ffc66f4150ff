@@ -1,0 +1,42 @@
+@[expose] def ExactGaps.FixedCover : Prop :=
+∀ (K : ℝ),
+  0 < K →
+    ∀ᶠ (X : ℕ) in atTop,
+      ∀ (M : ℕ),
+        Odd M →
+          Real.log ↑M ≤ Real.log ↑X / 8 →
+            ∀ (S : Finset ℕ),
+              (∀ s ∈ S, 0 < s ∧ ↑s ≤ K * Real.log ↑X) →
+                ↑S.card * Real.log (Real.log ↑X) ≤ K * Real.log ↑X →
+                  ∃ n,
+                    2 * X < 3 * n ∧
+                      4 * n < 3 * X ∧ 4 * n ≡ 1 [MOD M] ∧ ∀ s ∈ S, ∃ q, Inert q ∧ q ∣ n - s ∧ ¬q ^ 2 ∣ n - s
+ExactGaps.fixedCover : FixedCover
+ExactGaps.eventual_gap_unconditional (k : ℕ) (hk : 0 < k) : ∀ᶠ (X : ℕ) in atTop, ↑k / 1024 * Real.log ↑X ≤ ↑(maxGap X)
+ExactGaps.superlog : Tendsto (fun X => ↑(maxGap X) / Real.log ↑X) atTop atTop
+'ExactGaps.fixedCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactGaps.eventual_gap_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactGaps.superlog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactGaps.Fixed.manyInert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactGaps.Fixed.box_cs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactGaps.Fixed.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactGaps.Fixed.model_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactGaps.Fixed.product_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactGaps.Fixed.assignment_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactGaps.Fixed.averaged_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactGaps.Fixed.pair_arg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactGaps.Fixed.center_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactGaps.Fixed.shift_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactGaps.Fixed.Scale.box_est' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactGaps.Fixed.Rack.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactGaps.Fixed.Rack.distribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactGaps.Fixed.matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactGaps.Fixed.marks_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactGaps.Fixed.score_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactGaps.Fixed.Rack.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactGaps.Fixed.Scale.supply_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactGaps.Fixed.Scale.allot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactGaps.Fixed.choose_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactGaps.Fixed.cover_of_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactGaps.Fixed.big_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactGaps.Fixed.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,5 +1,9 @@
-import Erdos222.Supply
-import Mathlib.Analysis.Complex.ExponentialBounds
+module
+
+public import Erdos222.Supply
+public import Mathlib.Analysis.Complex.ExponentialBounds
+
+@[expose] public section
 
 /-! Explicit constants in the small prime sieve, translated intervals and counts of distinct pairs. -/
 

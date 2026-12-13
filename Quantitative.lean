@@ -1,5 +1,9 @@
-import GrowingGaps
-import GapCount
+module
+
+public import GrowingGaps
+public import GapCount
+
+@[expose] public section
 
 open Finset Filter
 noncomputable section

@@ -1,4 +1,8 @@
-import Erdos222.Foundation
+module
+
+public import Erdos222.Foundation
+
+@[expose] public section
 
 /-! Short Fourier expansions, mass on residue classes and the choice of shifts. -/
 
@@ -203,7 +207,7 @@ lemma modes_card_le [DecidableEq A] (T : Finset A) : (Fintype.card (r.Modes T) :
   rw [Fintype.card_pi, Nat.cast_prod]
   calc
     _ ≤ ∏ _a : ↥T, (s.W : ℝ) ^ (s.R / s.D) := by
-      refine prod_le_prod (fun _ _ => Nat.cast_nonneg _) fun a _ => ?_
+      refine prod_le_prod₀ (fun _ _ => Nat.cast_nonneg _) fun a _ => ?_
       rw [Fintype.card_fin]
       calc
         _ ≤ (↑(2 * r.m a.val : ℕ) : ℝ) := Nat.cast_le.mpr (Nat.sub_le _ _)
@@ -270,7 +274,7 @@ lemma mask_expand [DecidableEq A] (T : Finset A) (p : A → Pr) (offset : A → 
     rw [norm_prod]
     calc
       _ ≤ ∏ _a : ↥T, (s.W : ℝ) ^ 9 :=
-        prod_le_prod (fun _ _ => norm_nonneg _) (fun a _ => atom_norm (s := s) (hm _) _ _)
+        prod_le_prod₀ (fun _ _ => norm_nonneg _) (fun a _ => atom_norm (s := s) (hm _) _ _)
       _ ≤ _ := by
         rw [prod_const, card_univ, ← pow_mul, Scale.G, ← pow_mul]
         apply pow_le_pow_right₀ s.w1
@@ -350,9 +354,9 @@ lemma mask_progression_le [DecidableEq A] (T : Finset A) (d : (A → Pr) → ℕ
   have hfreq (t : r.Modes T) :
       ‖F t‖ ≤ 1 / s.G ^ s.R + (if r.Near T d p t then 1 else 0) := by
     by_cases ht : r.Near T d p t
-    · rw [if_pos ht]
+    · rw [ite_eq_left ht]
       exact (waveMean_le hN _).trans (le_add_of_nonneg_left (by positivity))
-    · rw [if_neg ht, add_zero]
+    · rw [ite_eq_right ht, add_zero]
       exact r.waveMean_far T d p hP hPQ hcop hN hNG t ht
   calc
     _ ≤ ‖∑ t, c t * F t‖ := by
@@ -757,7 +761,7 @@ private lemma weight_one (T : Finset A) (p : A → Pr) (b : ℕ) :
           exact_mod_cast hsize
         _ ≤ _ := by
           rw [Nat.cast_prod, mask]
-          refine prod_le_prod (fun _ _ => Nat.cast_nonneg _) fun a _ => ?_
+          refine prod_le_prod₀ (fun _ _ => Nat.cast_nonneg _) fun a _ => ?_
           rw [zero_add]
           apply le_trans _ (r.factor_large a.val _ (s.bohr_relax _ _ (hclose h hh a)))
           rw [Nat.cast_mul, m, Nat.cast_pow, Scale.B, pow_add, mul_comm]
@@ -800,7 +804,7 @@ theorem bohr_weights [DecidableEq A] {f : Signal} {M a0 : ℕ} {p : A → Pr}
   refine ⟨w, fun j => (hw j).1, fun j => (hw j).2.1, fun j => (hw j).2.2.1, ?_⟩
   intro c d0 u t ht j
   rw [block, abs_prod, r.mask_unattach]
-  refine prod_le_prod (fun _ _ => abs_nonneg _) fun a ha => ?_
+  refine prod_le_prod₀ (fun _ _ => abs_nonneg _) fun a ha => ?_
   let x := c + d0 * u + move d t
   let y := ((a0 + M * c : ℕ) : ℝ) / (p a).val + ((M * d0 : ℕ) : ℝ) * u / (p a).val
   by_cases hx : |f (p a) (x : Res (p a))| ≤ 1

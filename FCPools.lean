@@ -1,5 +1,9 @@
-import FCMatching
-import FCPrime
+module
+
+public import FCMatching
+public import FCPrime
+
+@[expose] public section
 open Finset Filter
 noncomputable section
 namespace ExactGaps.Fixed
@@ -130,7 +134,7 @@ lemma avoid_cost {M : ℕ} (hm : 0 < M) :
   have hp : 2^M.primeFactors.card ≤ M := by
     apply le_trans _ (Nat.le_of_dvd hm (Nat.prod_primeFactors_dvd M))
     rw [← prod_const]
-    exact prod_le_prod' (fun p hp => (Nat.mem_primeFactors.mp hp).1.two_le)
+    exact prod_le_prod (fun p hp => (Nat.mem_primeFactors.mp hp).1.two_le)
   have hh := Real.log_le_log (by positivity : (0:ℝ) < 2^M.primeFactors.card)
     (by exact_mod_cast hp : (2:ℝ)^M.primeFactors.card ≤ M)
   rw [Real.log_pow] at hh
@@ -141,7 +145,7 @@ lemma choose_base {M X N : ℕ} (hm : Odd M) (hn : 0 < N) (hx : 100*M*N < X) :
       2 * X < 3 * (a + M * x.val) ∧ 4 * (a + M * x.val) < 3 * X ∧
       4 * (a + M * x.val) ≡ 1 [MOD M] := by
   have hp := hm.pos
-  letI : NeZero M := ⟨hp.ne'⟩
+  let : NeZero M := ⟨hp.ne'⟩
   have hc : Nat.Coprime 4 M := (Nat.coprime_two_left.mpr hm).pow_left 2
   obtain ⟨u,hu⟩ := (ZMod.isUnit_iff_coprime 4 M).mpr hc
   let b := 2*X/3 + 1

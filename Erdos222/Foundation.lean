@@ -1,6 +1,10 @@
-import Quantitative
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-import Mathlib.Algebra.Order.Round
+module
+
+public import Quantitative
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+public import Mathlib.Algebra.Order.Round
+
+@[expose] public section
 
 /-! Basic scales, signals, supporting congruences and finite prime assignments. -/
 
@@ -171,7 +175,7 @@ lemma expect_attach {α : Type} (t : Finset α) (f : α → ℝ) :
 lemma prod_bound' {A : Type} {E : Finset A} {f : A → ℝ} {B : ℝ} (h : ∀ i ∈ E, |f i| ≤ B) :
     |∏ i ∈ E, f i| ≤ B ^ E.card := by
   rw [abs_prod,←prod_const]
-  exact prod_le_prod (fun _ _ => abs_nonneg _) h
+  exact prod_le_prod₀ (fun _ _ => abs_nonneg _) h
 
 lemma mean_abs' {A : Type} {s : Finset A} (hne : s.Nonempty) {f : A → ℝ} {B : ℝ}
     (h : ∀ a ∈ s, |f a| ≤ B) : |𝔼 a ∈ s, f a| ≤ B :=

@@ -1,4 +1,8 @@
-import FixedCover
+module
+
+public import FixedCover
+
+@[expose] public section
 
 /-! A supply of sum-of-two-square anchors.
 This is the split-prime version of FCPrime.window and FCPrime.manyInert.

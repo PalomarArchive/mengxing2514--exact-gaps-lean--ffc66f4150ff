@@ -1,4 +1,8 @@
-import Erdos222.Foundation
+module
+
+public import Erdos222.Foundation
+
+@[expose] public section
 
 /-! From a distribution estimate to matching, disjoint prime pools and a growing covering budget. -/
 
@@ -239,7 +243,7 @@ lemma score_supported (a : ℕ) (V : Finset A) :
   obtain ⟨j,_,hj⟩ := exists_ne_zero_of_sum_ne_zero hne
   have h : (a:Res p) + M*(x:Res p) ∈ marks p (label j) := by
     by_contra h
-    exact hj (if_neg h)
+    exact hj (ite_eq_right h)
   exact ⟨label j, hr.labels j, marks_reduce (p := p) (by simpa using h)⟩
 
 omit [DecidableEq A] in
@@ -257,9 +261,9 @@ lemma score_bound (hi : Function.Injective label) (a : ℕ) (V : Finset A)
     rw [sum_eq_single_of_mem j hj]
     · simpa [score,he] using hb
     · intro k _ hkj
-      apply if_neg
+      apply ite_eq_right
       exact fun hk => hkj (hi (marks_unique (hr.label_lt i p hp k) (hr.label_lt i p hp j) hk he))
-  · rw [sum_eq_zero (f := fun j => score s a M (label j) p z) (fun j hj => if_neg (fun he => h ⟨j,hj,he⟩))]
+  · rw [sum_eq_zero (f := fun j => score s a M (label j) p z) (fun j hj => ite_eq_right (fun he => h ⟨j,hj,he⟩))]
     exact (s.B_pos _).le
 
 include hr in
@@ -289,7 +293,7 @@ lemma cover (hd : Distribution) (hi : Function.Injective label) (a : ℕ) (ha : 
   obtain ⟨p,hp,he⟩ := exists_ne_zero_of_expect_ne_zero hij
   have hm : (a:Res p)+M*(x.val:Res p) ∈ marks p (label j) := by
     by_contra hz
-    exact he (if_neg hz)
+    exact he (ite_eq_right hz)
   refine ⟨p.val,hr.inert i p hp,marks_hit (p := p) ((ha j).trans (Nat.le_add_right _ _)) ?_⟩
   simpa using hm
 end Rack

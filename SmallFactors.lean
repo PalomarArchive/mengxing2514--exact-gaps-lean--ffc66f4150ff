@@ -1,4 +1,8 @@
-import FixedCover
+module
+
+public import FixedCover
+
+@[expose] public section
 
 /-! A half-dimensional bound for the harmonic weight of odd sums of two squares.
 The character and its cancellation on intervals are those of FCPrime. -/

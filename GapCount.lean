@@ -1,6 +1,10 @@
-import GapWitnesses
-import SplitSupply
-import TranslatedCover
+module
+
+public import GapWitnesses
+public import SplitSupply
+public import TranslatedCover
+
+@[expose] public section
 
 /-!
 Many distinct large gaps. A prime p ≡ 1 (mod 4) has an integral square
@@ -43,7 +47,7 @@ lemma anchor_spec {N p : ℕ} (hp : SplitPrime p) (h : 10000*p ≤ N) :
     apply Nat.le_sqrt.mpr
     exact (Nat.le_div_iff_mul_le (by omega : 0 < 5*p)).mpr (by omega)
   have hu : 5*(t+1)*(t+1) ≤ 6*t^2 := by nlinarith
-  haveI : Fact p.Prime := ⟨hp.1⟩
+  have : Fact p.Prime := ⟨hp.1⟩
   obtain ⟨u,v,he⟩ := Nat.Prime.sq_add_sq (p := p) (by have := hp.2; omega)
   refine ⟨?_,?_,dvd_mul_right p _,u*t,v*t,?_⟩
   · change N < 2 * (p*t^2)

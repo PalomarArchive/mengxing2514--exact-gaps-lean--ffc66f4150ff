@@ -1,4 +1,8 @@
-import Erdos222.Foundation
+module
+
+public import Erdos222.Foundation
+
+@[expose] public section
 
 /-! Weighted box inequalities, shifts, normalization and the power budget. -/
 
@@ -152,7 +156,7 @@ private lemma weighted_cube_step (w : I → A → ℝ)
   apply mul_le_of_le_one_right (sq_nonneg _)
   have hh : |cube s g h| ≤ 1 := by
     rw [cube, abs_prod]
-    exact prod_le_one (fun _ _ => abs_nonneg _) (fun u _ => hg _)
+    exact prod_le_one₀ (fun _ _ => abs_nonneg _) (fun u _ => hg _)
   simpa only [sq_abs, one_pow] using pow_le_pow_left₀ (abs_nonneg _) hh 2
 
 /-- Box Cauchy--Schwarz under independent coordinate densities of mean one.
@@ -228,7 +232,7 @@ private lemma clamped_le (a b : ℝ) : |clamped a b| ≤ 1 := by
   next => simp
 
 private lemma clamped_mul {a b : ℝ} (h : |a| ≤ b) : b * clamped a b = a := by
-  rw [clamped, if_pos h]
+  rw [clamped, ite_eq_left h]
   by_cases hb : b = 0
   · rw [hb] at h
     simp [abs_nonpos_iff.mp h]

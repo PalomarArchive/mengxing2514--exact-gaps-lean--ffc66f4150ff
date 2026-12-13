@@ -1,8 +1,12 @@
-import FixedCover
+module
+
+public import FixedCover
+
+@[expose] public section
 
 /-!
 Dyadic gaps with real cutoffs and integer coordinates.
-The input is ExactGaps.superlog from the private FixedCover development.
+The input is ExactGaps.superlog from FixedCover.lean.
 -/
 
 open Finset Filter

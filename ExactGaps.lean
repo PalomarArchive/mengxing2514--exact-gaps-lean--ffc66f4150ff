@@ -1,23 +1,27 @@
-import Mathlib.NumberTheory.SumTwoSquares
-import Mathlib.NumberTheory.Chebyshev
-import Mathlib.Combinatorics.Enumerative.InclusionExclusion
-import Mathlib.LinearAlgebra.Matrix.Permanent
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Data.ZMod.QuotientRing
-import Mathlib.Tactic
+module
+
+public import Mathlib.NumberTheory.SumTwoSquares
+public import Mathlib.NumberTheory.Chebyshev
+public import Mathlib.Data.Nat.PadicValNat
+public import Mathlib.Combinatorics.Enumerative.InclusionExclusion
+public import Mathlib.LinearAlgebra.Matrix.Permanent
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Data.ZMod.QuotientRing
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-!
 # Prescribing gaps between sums of two squares
 
 Wenxuan Chen. ORCID 0009-0007-1108-7147.
-Selected lemmas for the 13 December 2026 manuscript. Lean 4.31.0, Mathlib v4.31.0.
+Selected lemmas for the 13 December 2026 manuscript, ported to Lean and Mathlib 4.36.0.
 
 This file proves finite steps in the two-frequency argument, differencing,
 conditional sampling, the treatment of collisions, and the iteration.
 It also proves the implication from FixedCover to divergence of the
-normalized largest gap for natural cutoffs. FixedCover is an explicit
-hypothesis. Neither the full covering estimate nor the endpoint sieve
-is asserted as a Lean theorem here.
+normalized largest gap for natural cutoffs. The hypothesis FixedCover is proved
+in FixedCover.lean. Erdos222.lean gives the unconditional quantitative bound.
 -/
 
 section FrequenciesPart
@@ -184,20 +188,20 @@ theorem two_frequency_recovery {S T : Finset ℕ} {a a' b b' : ℕ → ℕ} {r �
       have hU : p ∈ S ∪ T := mem_union.mpr (Or.inl hS)
       have e := h p hU
       have e' := h' p hU
-      simp only [zeroIndex, if_pos hS, if_neg hT] at e e'
+      simp only [zeroIndex, ite_eq_left hS, ite_eq_right hT] at e e'
       exact (hs p hS).2.2.2.elim (fun hn => hn e) (fun hn => hn e')
     · intro hT
       by_contra hS
       have hU : p ∈ S ∪ T := mem_union.mpr (Or.inr hT)
       have e := h p hU
       have e' := h' p hU
-      simp only [zeroIndex, if_pos hT, if_neg hS] at e e'
+      simp only [zeroIndex, ite_eq_left hT, ite_eq_right hS] at e e'
       exact (ht p hT).2.2.2.elim (fun hn => hn e.symm) (fun hn => hn e'.symm)
   refine ⟨he, ?_⟩
   intro p hS
   have hT : p ∈ T := he ▸ hS
   have hU : p ∈ S ∪ T := mem_union.mpr (Or.inl hS)
-  simpa only [zeroIndex, if_pos hS, if_pos hT] using And.intro (h p hU) (h' p hU)
+  simpa only [zeroIndex, ite_eq_left hS, ite_eq_left hT] using And.intro (h p hU) (h' p hU)
 
 
 /-- With at most 16b slots and primes at most L², the paper's inequality
@@ -212,7 +216,7 @@ theorem early_denominator_budget {S T : Finset ℕ} {b : ℕ} {L r : ℝ}
       (↑(U.prod id):ℝ) ≤ (L^2)^(16*b) := by
     rw [Nat.cast_prod]
     calc
-      _ ≤ ∏ _p ∈ U, L^2 := prod_le_prod (fun p _ => Nat.cast_nonneg _)
+      _ ≤ ∏ _p ∈ U, L^2 := prod_le_prod₀ (fun p _ => Nat.cast_nonneg _)
         (fun p h => hp p (hu h))
       _ = (L^2)^U.card := prod_const _
       _ ≤ _ := pow_le_pow_right₀ (one_le_pow₀ hL) hc
@@ -482,7 +486,7 @@ theorem collision_product_bound {ι A : Type*} [Fintype ι] [NormedRing A] [Norm
     (∑ k ∈ Icc (-⌊K⌋) ⌊K⌋, ∏ i, collisionFactor a (f i) (k : ZMod (m i))) / K ≤
       3 * 4 ^ Fintype.card ι := by
   have hprod : 0 < ∏ i, m i := prod_pos (fun i _ => NeZero.pos (m i))
-  letI : NeZero (∏ i, m i) := ⟨hprod.ne'⟩
+  let : NeZero (∏ i, m i) := ⟨hprod.ne'⟩
   let g := fun i => collisionFactor a (f i)
   let H := fun r : ZMod (∏ i, m i) => ∏ i, g i (ZMod.prodEquivPi m hc r i)
   have hH (r : ZMod (∏ i, m i)) : 0 ≤ H r :=
@@ -495,7 +499,7 @@ theorem collision_product_bound {ι A : Type*} [Fintype ι] [NormedRing A] [Norm
     _ = 3 * ∏ i, ((∑ v, g i v) / (m i : ℝ)) := by rw [← crt_product_mean m hc g]
     _ ≤ 3 * ∏ _i : ι, (4:ℝ) := by
       apply mul_le_mul_of_nonneg_left _ (by norm_num)
-      apply prod_le_prod
+      apply prod_le_prod₀
       · exact fun i _ => div_nonneg (sum_nonneg (fun _ _ => collision_nonneg _ _ _)) (by positivity)
       · exact fun i _ => collision_mean_le (ha i) (f i) (hf i)
     _ = _ := by simp
@@ -514,7 +518,7 @@ theorem collision_prime_bound {ι A : Type*} [NormedRing A] [NormMulClass A]
     intro i j hij
     exact ((Nat.coprime_primes (hq i) (hq j)).mpr
       (fun h => hij (Subtype.ext (hsep h)))).pow 2 2
-  letI : ∀ i, NeZero (m i) := fun i => by unfold m; infer_instance
+  let : ∀ i, NeZero (m i) := fun i => by unfold m; infer_instance
   have hm : (↑(∏ i, m i) : ℝ) ≤ K := by
     have he : (∏ i, m i) = ∏ i ∈ E, q i ^ 2 := prod_coe_sort E (fun i => q i ^ 2)
     rwa [he]
@@ -911,7 +915,7 @@ theorem diff_block_moment {ι : Type*} [Fintype ι] {b : ℕ}
         (↑(∏ i, (q i)^2) : ℝ) ≤ (J^2 * U)^b := by
   simp only [norm_prod, ← prod_pow]
   rw [crt_product_mean (fun i => (q i)^2) hc (fun i x => ‖g i x‖^2)]
-  refine le_trans (prod_le_prod (g := fun _ => J^2 * U)
+  refine le_trans (prod_le_prod₀ (g := fun _ => J^2 * U)
     (fun _ _ => by positivity) (fun i _ =>
       diff_slot_moment hU (hq i) (D i) (hD i) (g i) (hbound i) (hs i))) ?_
   rw [prod_const, card_univ]
@@ -968,7 +972,7 @@ theorem fork_collision_mean {ι A : Type*} [Fintype ι] [NormedRing A] [NormMulC
   rw [crt_product_mean m hc (fun i => collisionFactor a (f i))]
   calc
     _ ≤ ∏ _i : ι, H ^ 2 := by
-      apply prod_le_prod
+      apply prod_le_prod₀
       · exact fun i _ => div_nonneg (sum_nonneg (fun _ _ => collision_nonneg _ _ _)) (by positivity)
       · intro i _
         rw [collision_mean (ha i)]
@@ -1013,7 +1017,7 @@ theorem fork_collision_cost {ι A : Type*} [Fintype ι] [NormedRing A] [NormMulC
     (∑ k ∈ Icc (-⌊K⌋) ⌊K⌋, (∏ i, collisionFactor a (f i) (k : ZMod (m i))) * C k) / K ≤
       (4 * J^4) ^ Fintype.card ι * Cstar := by
   have hprod : 0 < ∏ i, m i := prod_pos (fun i _ => NeZero.pos (m i))
-  letI : NeZero (∏ i, m i) := ⟨hprod.ne'⟩
+  let : NeZero (∏ i, m i) := ⟨hprod.ne'⟩
   let c := fun r : ZMod (∏ i, m i) => ∏ i, collisionFactor a (f i) (ZMod.prodEquivPi m hc r i)
   have hnonneg (r : ZMod (∏ i, m i)) : 0 ≤ c r := prod_nonneg fun _ _ => collision_nonneg _ _ _
   have hs : 0 ≤ Cstar := le_trans
@@ -1119,11 +1123,11 @@ theorem collisionMass_le {P : ι → Finset α} {u : ι → α}
     ← prod_div_distrib]
   calc
     _ ≤ ∏ i : ι, if i ∈ E then t else 1 := by
-      refine prod_le_prod (fun _ _ => by positivity) (fun i _ => ?_)
+      refine prod_le_prod₀ (fun _ _ => by positivity) (fun i _ => ?_)
       have hm := Fintype.mem_piFinset.mp hu i
       by_cases hi : i ∈ E
       · simpa [collisionSlice, hi] using hsize i
-      · simp only [collisionSlice, hi, if_false]
+      · simp only [collisionSlice, hi, ite_false]
         have hpos : 0 < ((P i).card:ℝ) :=
           by exact_mod_cast card_pos.mpr (show (P i).Nonempty from ⟨u i,hm⟩)
         exact (div_le_one hpos).mpr (by exact_mod_cast (card_erase_le : ((P i).erase (u i)).card ≤ _))
@@ -1351,7 +1355,7 @@ private theorem forkMean_atoms [DecidableEq β] {T U : Finset (ι → β)}
     rw [Fintype.prod_ite_zero]
     simp [funext_iff]
   simp_rw [hprod, mul_ite, mul_one, mul_zero]
-  rw [sum_ite_eq, if_pos (h hx)]
+  rw [sum_ite_eq, ite_eq_left (h hx)]
 
 /-- Apply the partition identity simultaneously to all surviving slots.
 The test function may depend jointly on every ordered pair. In particular,
@@ -1659,7 +1663,7 @@ theorem sparse_assignments {w : ι → ι → ℝ} {B : ℝ} (hB : 0 ≤ B)
       exact hσ (prod_eq_zero (mem_univ i) he)
     unfold assignments
     rw [sum_eq_single_of_mem σ (mem_univ _)]
-    · simpa using prod_le_prod (s := (univ : Finset ι)) (f := fun i => w i (σ i))
+    · simpa using prod_le_prod₀ (s := (univ : Finset ι)) (f := fun i => w i (σ i))
         (g := fun _ => B) (fun i _ => (hw i (σ i)).1) (fun i _ => (hw i (σ i)).2)
     · intro τ _ hτ
       by_contra hne
@@ -1703,7 +1707,7 @@ theorem obstruction {p e w : ℕ} (hp : Inert p) (he : Odd e)
   have hpos : 1 ≤ e := by obtain ⟨k, hk⟩ := he; omega
   have hd : p ∣ w := (dvd_pow_self p (by omega : e ≠ 0)).trans h.1
   have hv := Nat.eq_sq_add_sq_iff.mp ht p (Nat.mem_primeFactors.mpr ⟨hp.1, hd, hn⟩) hp.2
-  rw [← Nat.factorization_def w hp.1, order_eq hp.1 h] at hv
+  rw [Nat.padicValNat_def, ← Nat.factorization_def w hp.1, order_eq hp.1 h] at hv
   exact Nat.not_even_iff_odd.mpr he hv
 
 theorem once_obstruction {p w : ℕ} (hp : Inert p)
@@ -1739,8 +1743,8 @@ theorem odd_inert_divisor {r : ℕ} (hr : r % 4 = 3) :
   push Not at h
   obtain ⟨p, hmem, hm, hodd⟩ := h
   obtain ⟨hp, _, hr0⟩ := Nat.mem_primeFactors.mp hmem
-  rw [← Nat.factorization_def r hp] at hodd
-  refine ⟨p, r.factorization p, ⟨hp,hm⟩, Nat.not_even_iff_odd.mp hodd, ?_⟩
+  rw [Nat.padicValNat_def, ← Nat.factorization_def r hp] at hodd
+  refine ⟨p, r.factorization p, ⟨hp,hm⟩, hodd, ?_⟩
   unfold ExactOrder
   rw [hp.pow_dvd_iff_le_factorization hr0, hp.pow_dvd_iff_le_factorization hr0]
   omega

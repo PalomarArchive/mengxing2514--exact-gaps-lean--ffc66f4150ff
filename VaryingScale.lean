@@ -1,4 +1,8 @@
-import FixedCover
+module
+
+public import FixedCover
+
+@[expose] public section
 
 /-!
 An explicit sufficient growth condition for the finite covering data.

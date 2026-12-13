@@ -1,4 +1,8 @@
-import Erdos222.Foundation
+module
+
+public import Erdos222.Foundation
+
+@[expose] public section
 
 /-! Expansion of a cube and the saving from a short list of exceptional primes in each slot. -/
 
@@ -85,8 +89,11 @@ lemma absolute_mean [Nonempty I] (r : Assign P (Finset I)) (c t : ℕ)
     simp only [arg,Pi.add_apply,Nat.cast_add,mul_add,sum_add_distrib]
     rw [add_assoc]
     congr 2
-    simp [u]
-    exact (hb a p).symm
+    rw [sum_eq_single_of_mem i (mem_univ i)]
+    · simp [u]
+      exact (hb a p).symm
+    · intro j _ hji
+      simp [u, hji]
   exact congrArg (fun x => |f a p x|) he
 
 end ExactGaps.Fast
@@ -121,7 +128,7 @@ private lemma weighted_projection {T U : Type} [Fintype T] [Fintype U] [Decidabl
     · simp [f,z]
     · intro y _ hy
       obtain ⟨i,hi⟩ := Function.ne_iff.mp hy
-      rw [prod_eq_zero (mem_univ i) (show f y i (x i) = 0 from if_neg hi.symm),zero_mul]
+      rw [prod_eq_zero (mem_univ i) (show f y i (x i) = 0 from ite_eq_right hi.symm),zero_mul]
   change (𝔼 x : I → T, (∏ i, w i (x i)) * F (z x)) ≤ _
   simp_rw [hx]
   rw [expect_sum_comm]
@@ -132,7 +139,7 @@ private lemma weighted_projection {T U : Type} [Fintype T] [Fintype U] [Decidabl
     _ ≤ ∑ y, (L / Fintype.card U) ^ Fintype.card I * F y := by
       refine sum_le_sum fun y _ => mul_le_mul_of_nonneg_right ?_ (hf y)
       rw [← card_univ (α := I),← prod_const]
-      apply prod_le_prod _ (fun i _ => hm i (y i))
+      apply prod_le_prod₀ _ (fun i _ => hm i (y i))
       intro i _
       exact expect_nonneg fun t _ => by split <;> simp [hw]
     _ = _ := by
@@ -195,7 +202,7 @@ theorem weighted_crt (hq : Function.Injective (Sigma.uncurry q))
     (𝔼 x : I → Fin H, (∏ i, w i (x i)) * testAbs q g r
       (castModel (Sigma.uncurry q) (fun i => (x i).val))) ≤
       L ^ Fintype.card I * (𝔼 z, testAbs q g r z) := by
-  letI : NeZero (denom q r) := ⟨(denom_pos q r).ne'⟩
+  let : NeZero (denom q r) := ⟨(denom_pos q r).ne'⟩
   let π : Fin H → ZMod (denom q r) := fun x => x.val
   let F := fun x : I → ZMod (denom q r) =>
     testAbs q g r (castModel (Sigma.uncurry q) (fun i => (x i).val))
@@ -263,7 +270,7 @@ private lemma rare_fiber {V T : Type} [Fintype T] [DecidableEq V]
     rw [← mul_prod_erase _ _ hv,← mul_prod_erase _ _ h,←mul_assoc]
     refine mul_le_mul_of_nonneg_left ?_ (mul_nonneg (h0 _ _) (h0 _ _))
     rw [←prod_const]
-    exact prod_le_prod (fun x _ => h0 x z) (fun x _ => hs x z)
+    exact prod_le_prod₀ (fun x _ => h0 x z) (fun x _ => hs x z)
   · rw [← expect_mul]
     calc
       _ ≤ 4 * B ^ t.card := mul_le_mul_of_nonneg_right (hp v w hn) (by positivity)
@@ -312,10 +319,10 @@ private lemma rare_assignment {P V : Type} [Fintype P] [DecidableEq P] [Nonempty
     · obtain ⟨v,hv,w,hw,hvw,hvw'⟩ := exists_ne_map_eq_of_card_lt_of_maps_to
         (show A.card < #(univ : Finset V) by rw [card_univ]; exact h)
         (f := r) (fun _ hi => mem_image_of_mem r hi)
-      exact ⟨r w,mem_image_of_mem r hw,Or.inr ⟨if_pos h,one_lt_card.mpr
+      exact ⟨r w,mem_image_of_mem r hw,Or.inr ⟨ite_eq_left h,one_lt_card.mpr
         ⟨v,mem_filter.mpr ⟨hv,hvw'⟩,w,mem_filter.mpr ⟨hw,rfl⟩,hvw⟩⟩⟩
     · obtain ⟨p,hp'⟩ := univ_nonempty.image r
-      exact ⟨p,hp',Or.inl (if_neg h)⟩
+      exact ⟨p,hp',Or.inl (ite_eq_right h)⟩
   obtain ⟨p,hp',hd⟩ := hex
   have hG (q : P) : 0 ≤ G q := expect_nonneg fun z _ =>
     prod_nonneg fun v _ => h0 q v z
@@ -324,7 +331,7 @@ private lemma rare_assignment {P V : Type} [Fintype P] [DecidableEq P] [Nonempty
   rw [← hprod,← prod_subset (subset_univ A) (f := G)]
   · rw [← prod_erase_mul _ G hp',← prod_erase_mul _ H hp',mul_assoc]
     apply mul_le_mul _ _ (hG _) (prod_nonneg fun q _ => hH q)
-    · refine prod_le_prod (fun q _ => hG q) ?_
+    · refine prod_le_prod₀ (fun q _ => hG q) ?_
       intro q hq
       simpa only [mul_one] using rare_fiber (g q) hm1 hb (h0 q) (hs q) (hm q)
         (hp q) (S q) (hne q (mem_erase.mp hq).2) (d := 1) (Or.inl rfl)
@@ -413,10 +420,10 @@ lemma rare_slot {P V : Type} [Fintype P] [DecidableEq P] [Nonempty P]
       (Nat.cast_le (α := ℝ) |>.mpr (rare_count E hE D hd k hkn)) hz)
     dsimp only [Z, n, m]
     by_cases hlt : k < Fintype.card V
-    · simp only [if_pos hlt,Nat.cast_mul,Nat.cast_pow]
+    · simp only [ite_eq_left hlt,Nat.cast_mul,Nat.cast_pow]
       have hmk : (Fintype.card P : ℝ)^k ≠ 0 := by positivity
       exact le_of_eq (by field_simp)
-    · simp only [if_neg hlt,mul_one,Nat.cast_pow]
+    · simp only [ite_eq_right hlt,mul_one,Nat.cast_pow]
       apply mul_le_mul_of_nonneg_left _ (by positivity)
       exact div_le_div_of_nonneg_left (by positivity) hmp (le_self_pow₀ hm1 hk.ne')
   · simp only [sum_const,nsmul_eq_mul,Nat.card_Ioc,Nat.sub_zero,n,m,pow_succ]
@@ -478,7 +485,7 @@ lemma rare_model {A V I : Type} [Fintype A] [DecidableEq A]
     · exact le_rfl
   simp_rw [hw]
   rw [mean_pi W,←card_univ (α := A),←prod_const]
-  refine prod_le_prod (fun a _ => expect_nonneg fun u _ => hn a u) ?_
+  refine prod_le_prod₀ (fun a _ => expect_nonneg fun u _ => hn a u) ?_
   intro a _
   have h := rare_slot (g a) (B := B) (by rw [hc]; exact hb) (h0 a) (hs a) (hm a) (hp a)
     (univ.image (ref a)) (card_image_le.trans card_univ.le)
@@ -544,7 +551,7 @@ lemma charged_model (hq : Function.Injective (Sigma.uncurry q)) (c d0 : ℕ) (d 
       L ^ (2 * Fintype.card I) * (if Rare r ref then
         (𝔼 z, testAbs q (absoluteArg q f c d) r z) else 0) := by
   by_cases hr : Rare r ref
-  · simp only [charge,if_pos hr]
+  · simp only [charge,ite_eq_left hr]
     simp_rw [mul_expect]
     rw [expect_comm]
     apply expect_le (univ_nonempty_iff.mpr (Fin.pos_iff_nonempty.mp (denom_pos q r)))

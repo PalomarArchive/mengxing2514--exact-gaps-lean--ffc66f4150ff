@@ -1,4 +1,8 @@
-import FixedCover
+module
+
+public import FixedCover
+
+@[expose] public section
 open Filter ExactGaps ExactGaps.Fixed
 
 #print ExactGaps.FixedCover

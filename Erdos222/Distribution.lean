@@ -1,7 +1,11 @@
-import Erdos222.Recovery
-import Erdos222.Centers
-import Erdos222.Differences
-import Erdos222.Supply
+module
+
+public import Erdos222.Recovery
+public import Erdos222.Centers
+public import Erdos222.Differences
+public import Erdos222.Supply
+
+@[expose] public section
 
 /-! The averaged estimate after all differences and the resulting distribution theorem. -/
 
@@ -370,7 +374,7 @@ lemma rack_cube {i : s.I} {C E T : Finset A}
   let P := fun a : C => ↥(r.pool a)
   let q := fun (a : C) (p : P a) => p.val
   let F := fun (a : C) (p : P a) => f (q a p)
-  haveI : ∀ a, Nonempty (P a) := fun a => (r.nonempty _).to_subtype
+  have : ∀ a, Nonempty (P a) := fun a => (r.nonempty _).to_subtype
   have hq : Function.Injective (Sigma.uncurry q) := by
     rintro ⟨a,p⟩ ⟨b,t⟩ h
     change p.val = t.val at h

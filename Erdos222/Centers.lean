@@ -1,5 +1,9 @@
-import Erdos222.Masks
-import Erdos222.Collisions
+module
+
+public import Erdos222.Masks
+public import Erdos222.Collisions
+
+@[expose] public section
 
 /-! Cancellation of isolated prime labels and the bound for the central cube. -/
 
@@ -165,7 +169,7 @@ private lemma phase_translate {n : ℕ} (hn : 0 < n) {β : ℝ} {z : ℤ}
 private lemma mean_translate {n : ℕ} (hn : 0 < n) (F : ℕ → ℂ)
     (hf : ∀ u l, F (u + n * l) = F u) (k : ℕ) :
     (𝔼 u : Fin n, F (u.val + k)) = 𝔼 u : Fin n, F u.val := by
-  letI : NeZero n := ⟨hn.ne'⟩
+  let : NeZero n := ⟨hn.ne'⟩
   apply Fintype.expect_equiv (Equiv.addRight (Fin.ofNat n k))
   intro u
   change F (u.val + k) = F (u + (Fin.ofNat n k)).val
@@ -473,7 +477,7 @@ lemma mask_reference (hq : Function.Injective (Sigma.uncurry q))
   · obtain ⟨ref,hr⟩ := h
     have hn : R.Near T D p t := ⟨denom q ref,denom_pos q ref,hd ref,hcp ref,hr⟩
     refine ⟨ref,fun r y => ?_⟩
-    rw [if_pos hn]
+    rw [ite_eq_left hn]
     exact raw_bound_near s q f r ref d0 _ hq hd0 hf (hd r) (hd ref) (hb r _) hr
   · push Not at h
     refine ⟨Classical.arbitrary _,fun r y => ?_⟩

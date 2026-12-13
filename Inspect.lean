@@ -1,10 +1,14 @@
-import ExactGaps
+module
+
+import Erdos222
 
 /- Run with `lake env lean Inspect.lean` after building ExactGaps. -/
 
--- Proposition 4 is an input to the statement on large gaps.
+-- The original implication and its now proved hypothesis.
 #print ExactGaps.FixedCover
 #check ExactGaps.superlog_of_fixedCover
+#check ExactGaps.fixedCover
+#check ExactGaps.erdos222_full_rate
 
 -- The iteration uses a recurrence and initial bounds.
 #print ExactGaps.ForkRecurrence

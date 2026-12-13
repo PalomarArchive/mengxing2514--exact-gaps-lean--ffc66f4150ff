@@ -42,17 +42,24 @@ The [original companion files](https://github.com/mengxing2514/exact-gaps-lean/t
 
 ## Reproduce the verification
 
-Install [Elan](https://leanprover-community.github.io/install/) and Git. The project pins Lean 4.31.0, [Mathlib](https://github.com/leanprover-community/mathlib4/tree/fabf563a7c95a166b8d7b6efca11c8b4dc9d911f) and its dependencies. From the root of a clean checkout, run the following in a POSIX shell.
+This release uses **Lean 4.36.0** and [Mathlib v4.36.0](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842). The files `lean-toolchain`, `lakefile.toml` and `lake-manifest.json` pin the compiler and dependencies. The [Lean 4.31.0 release](https://github.com/mengxing2514/exact-gaps-lean/releases/tag/quantitative-gaps-2026-12-14) preserves the earlier proof of the same bounds.
+
+Install [Elan](https://leanprover-community.github.io/install/) and Git. From the root of a clean checkout, run
 
 ```sh
-export MATHLIB_CACHE_GET_URL=https://cache.mathlib.org/mathlib4
 lake exe cache get
 lake --wfail build ExactGaps
+lake env lean -j1 -DwarningAsError=true CheckFixedCover.lean
 lake env lean -j1 -DwarningAsError=true AuditFull.lean
 ```
 
-In PowerShell, replace the first line with `$env:MATHLIB_CACHE_GET_URL = 'https://cache.mathlib.org/mathlib4'`.
+The [GitHub Actions workflow](.github/workflows/verify.yml) limits the cache download to the Mathlib modules imported by the proofs and their dependencies. It builds all 28 project modules, then compares both axiom reports with the reference outputs.
 
-[AuditFull.lean](AuditFull.lean) prints definitions and statements, checks explicit formulations and lists the axiom dependencies of 21 declarations. The [reference output](Lean-audit.txt) lists only `propext`, `Classical.choice` and `Quot.sound`. Inspecting the statements matters because explicit hypotheses do not appear in the axiom list.
+| Audit | Coverage | Reference output |
+| --- | --- | --- |
+| [CheckFixedCover.lean](CheckFixedCover.lean) | 26 declarations for Proposition 4 and the qualitative bound | [Covering audit](CheckFixedCover.run.txt) |
+| [AuditFull.lean](AuditFull.lean) | 21 declarations including the quantitative bound, translated intervals and pair count | [Quantitative audit](Lean-audit.txt) |
+
+The two reports share `fixedCover` and `superlog`, giving **45 distinct declarations**. The reported axioms are `propext`, `Classical.choice` and `Quot.sound`. Both audits also check explicit theorem statements because hypotheses in a statement do not appear in an axiom list.
 
 OpenAI Codex assisted in developing the mathematical arguments, writing and checking the Lean proofs, and preparing this documentation.

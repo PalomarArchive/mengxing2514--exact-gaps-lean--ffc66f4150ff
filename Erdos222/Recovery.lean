@@ -1,4 +1,8 @@
-import Erdos222.Foundation
+module
+
+public import Erdos222.Foundation
+
+@[expose] public section
 
 /-! Frequency recovery on an initial segment and a second moment for the number of close frequencies. -/
 
@@ -292,7 +296,7 @@ private lemma tail_card (E L : Finset ↥T)
   calc
     _ ≤ (∏ a ∈ L, s.W ^ (s.u (r.band a.val) + 1)) ^ 2 := by
       apply Nat.pow_le_pow_left
-      apply prod_le_prod'
+      apply prod_le_prod
       intro i _
       rw [pow_succ, mul_comm _ s.W]
       exact (Nat.sub_le _ _).trans (Nat.mul_le_mul_right _ hw)
@@ -321,7 +325,7 @@ private lemma small_prod (E : Finset ↥T) (hE : E.card ≤ 2 * s.b)
   have hq : 1 ≤ (s.Q : ℝ) := by exact_mod_cast s.qpos
   calc
     _ ≤ ∏ _i : ↥E, (s.Q : ℝ) := by
-      apply prod_le_prod (fun _ _ => by positivity)
+      apply prod_le_prod₀ (fun _ _ => by positivity)
       intro i _
       rw [pow_one]
       have h := r.small i.val.val _ (hp i.val.val)

@@ -1,5 +1,9 @@
-import Erdos222.Distribution
-import Erdos222.Windows
+module
+
+public import Erdos222.Distribution
+public import Erdos222.Windows
+
+@[expose] public section
 
 /-!
 # Long gaps between consecutive sums of two squares

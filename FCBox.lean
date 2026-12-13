@@ -1,4 +1,8 @@
-import ExactGaps
+module
+
+public import ExactGaps
+
+@[expose] public section
 open Finset Filter
 noncomputable section
 namespace ExactGaps.Fixed
@@ -101,7 +105,7 @@ lemma cube_step {a : I} {s : Finset I} (ha : a ∉ s) (f g : (I → A) → ℝ)
   intro h _
   have hh : |cube s g h| ≤ 1 := by
     rw [cube, abs_prod]
-    exact prod_le_one (fun _ _ => abs_nonneg _) (fun w _ => hg _)
+    exact prod_le_one₀ (fun _ _ => abs_nonneg _) (fun w _ => hg _)
   simpa [sq_abs] using pow_le_pow_left₀ (abs_nonneg _) hh 2
 
 lemma box_cs (s : Finset I) (f : (I → A) → ℝ) (g : I → (I → A) → ℝ)
@@ -235,7 +239,7 @@ lemma realize {q : T → Pr} (hq : Function.Injective q) (s : Finset T) (z : Mod
     have hp : (q a).val ≠ (q b).val :=
       fun eq => h (Subtype.ext (hq (Subtype.ext eq)))
     exact (((Nat.coprime_primes (q a).property (q b).property).mpr hp).pow_left 2).pow_right 2
-  haveI : NeZero (∏ a, m a) :=
+  have : NeZero (∏ a, m a) :=
     ⟨ne_of_gt (prod_pos fun a _ => pow_pos (q a).property.pos 2)⟩
   let e := ZMod.prodEquivPi m hcop
   let w := fun i => e.symm (fun a => z a i)
@@ -284,7 +288,7 @@ end CRT
 lemma prod_bound {A : Type} [Fintype A] {f : A → ℝ} {B : ℝ} (h : ∀ i, |f i| ≤ B) :
     |∏ i, f i| ≤ B ^ (Fintype.card A) := by
   rw [abs_prod,←card_univ,←prod_const]
-  exact prod_le_prod (fun _ _ => abs_nonneg _) (fun i _ => h i)
+  exact prod_le_prod₀ (fun _ _ => abs_nonneg _) (fun i _ => h i)
 
 section Products
 variable {A V I : Type} [Fintype A] [DecidableEq A] [Fintype V] [DecidableEq V]
@@ -437,7 +441,7 @@ lemma fiber_saving {V T : Type} [Fintype T] [Nonempty T] [DecidableEq V]
     rw [← mul_prod_erase _ _ hv,← mul_prod_erase _ _ h,←mul_assoc,abs_mul]
     refine mul_le_mul_of_nonneg_left ?_ (abs_nonneg _)
     rw [abs_prod,←prod_const]
-    exact prod_le_prod (fun _ _ => abs_nonneg _) (fun x _ => hs x z)
+    exact prod_le_prod₀ (fun _ _ => abs_nonneg _) (fun x _ => hs x z)
   · rw [← expect_mul,ht,pow_add,mul_right_comm (B^2)]
     apply mul_le_mul_of_nonneg_right _ (by positivity)
     apply le_trans (hp v w hn)
@@ -474,7 +478,7 @@ lemma averaged_slot {P V : Type} [Fintype P] [DecidableEq P] [Nonempty P]
       exact prod_const _
     rw [← hprod,← prod_const,← prod_mul_distrib]
     rw [← prod_subset (subset_univ (univ.image r)) (f := fun p => |𝔼 z, G p z|)]
-    · apply prod_le_prod (fun _ _ => abs_nonneg _)
+    · apply prod_le_prod₀ (fun _ _ => abs_nonneg _)
       intro p h
       have hh : (S p).Nonempty := by
         obtain ⟨v,hv,rfl⟩ := mem_image.mp h

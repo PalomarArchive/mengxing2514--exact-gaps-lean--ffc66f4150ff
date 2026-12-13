@@ -1,4 +1,8 @@
-import FCPools
+module
+
+public import FCPools
+
+@[expose] public section
 open Finset Filter
 noncomputable section
 namespace ExactGaps.Fixed

@@ -1,4 +1,8 @@
-import FCDistribution
+module
+
+public import FCDistribution
+
+@[expose] public section
 open Finset Filter
 noncomputable section
 namespace ExactGaps.Fixed
@@ -192,9 +196,9 @@ lemma score_bound (hi : Function.Injective label) (a : ℕ) (V : Finset A)
     rw [sum_eq_single_of_mem j hj]
     · simpa [score,he] using hb
     · intro k _ hkj
-      apply if_neg
+      apply ite_eq_right
       exact fun hk => hkj (hi (marks_unique (hr.lower i p hp k) (hr.lower i p hp j) hk he))
-  · rw [sum_eq_zero (f := fun j => score s a M (label j) p z) (fun j hj => if_neg (fun he => h ⟨j,hj,he⟩))]
+  · rw [sum_eq_zero (f := fun j => score s a M (label j) p z) (fun j hj => ite_eq_right (fun he => h ⟨j,hj,he⟩))]
     exact (s.B_pos _).le
 
 include hr in
@@ -224,7 +228,7 @@ lemma cover (hi : Function.Injective label) (a : ℕ) (ha : ∀ j, label j ≤ a
   obtain ⟨p,hp,he⟩ := exists_ne_zero_of_expect_ne_zero hij
   have hm : (a:Res p)+M*(x.val:Res p) ∈ marks p (label j) := by
     by_contra hz
-    exact he (if_neg hz)
+    exact he (ite_eq_right hz)
   refine ⟨p.val,hr.inert i p hp,marks_hit (p := p) ((ha j).trans (Nat.le_add_right _ _)) ?_⟩
   simpa using hm
 end Rack

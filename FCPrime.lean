@@ -1,4 +1,8 @@
-import ExactGaps
+module
+
+public import ExactGaps
+
+@[expose] public section
 open Finset Filter
 
 noncomputable section
@@ -138,7 +142,7 @@ lemma chiLog {N : ℕ} (hn : 4 ≤ N) :
     intro n h
     have hh := hc n (mem_Ioc.mp h).1
     rw [abs_mul,abs_of_nonneg hh.1]
-    exact mul_le_one₀ (ch_abs n) hh.1 hh.2
+    exact (mul_le_of_le_one_left hh.1 (ch_abs n)).trans hh.2
   · norm_num [Nat.card_Ioc]
 
 lemma psi (N : ℕ) : (∑ d ∈ Ioc 0 N, Λ d) ≤ 7 * (N:ℝ) := by

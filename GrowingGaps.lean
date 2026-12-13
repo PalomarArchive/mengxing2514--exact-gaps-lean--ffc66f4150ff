@@ -1,6 +1,10 @@
-import VaryingScale
-import ThinCover
-import TranslatedCover
+module
+
+public import VaryingScale
+public import ThinCover
+public import TranslatedCover
+
+@[expose] public section
 
 /-!
 A growing multiple of the logarithm. All the eventual quantifiers below

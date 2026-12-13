@@ -1,4 +1,8 @@
-import Erdos222
+module
+
+public import Erdos222
+
+@[expose] public section
 
 open ExactGaps Filter
 

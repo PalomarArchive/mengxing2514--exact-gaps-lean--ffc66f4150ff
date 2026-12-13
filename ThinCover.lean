@@ -1,4 +1,8 @@
-import SmallFactors
+module
+
+public import SmallFactors
+
+@[expose] public section
 
 /-! A smaller list of positions to be covered by the prime pools.
 Write 4s - 1 = p v with p > z an inert prime. If there is no obstruction
@@ -67,8 +71,8 @@ theorem shortList_small {z k n s : ℕ} (hk : 4*k ≤ z)
   have hqp' : ¬q ∣ p := fun h => (by have := (Nat.prime_dvd_prime_iff_eq hqp hp.1).mp h; omega)
   have hval : (4*s-1).factorization q = padicValNat q v := by
     rw [hv,Nat.factorization_mul hp.1.ne_zero hvp.ne',Finsupp.add_apply,
-       Nat.factorization_eq_zero_of_not_dvd hqp',zero_add,Nat.factorization_def v hqp]
-  have hodd' : Odd ((4*s-1).factorization q) := hval.symm ▸ Nat.not_even_iff_odd.mp hqodd
+       Nat.factorization_eq_zero_of_not_dvd hqp',zero_add,Nat.factorization_def v hqp,Nat.padicValNat_def]
+  have hodd' : Odd ((4*s-1).factorization q) := hval.symm ▸ hqodd
   exact step q _ ⟨hqp,hmod⟩ hodd'
     ⟨Nat.ordProj_dvd _ _, Nat.pow_succ_factorization_not_dvd (by omega) hqp⟩ hqz
 

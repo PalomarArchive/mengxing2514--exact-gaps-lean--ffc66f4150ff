@@ -1,4 +1,8 @@
-import FixedCover
+module
+
+public import FixedCover
+
+@[expose] public section
 
 /-!
 A simultaneous cover in every translate, with no restriction on the
@@ -14,7 +18,7 @@ lemma translated_base (y : ℕ) {M X N : ℕ} (hm : Odd M) (hn : 0 < N) (hx : 10
       2 * X + 3*y < 3 * (a + M * x.val) ∧ 4 * (a + M * x.val) < 3 * X + 4*y ∧
       4 * (a + M * x.val) ≡ 1 [MOD M] := by
   have hp := hm.pos
-  letI : NeZero M := ⟨hp.ne'⟩
+  let : NeZero M := ⟨hp.ne'⟩
   have hc : Nat.Coprime 4 M := (Nat.coprime_two_left.mpr hm).pow_left 2
   obtain ⟨u,hu⟩ := (ZMod.isUnit_iff_coprime 4 M).mpr hc
   let b := y + 2*X/3 + 1

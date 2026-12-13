@@ -1,4 +1,8 @@
-import FCBox
+module
+
+public import FCBox
+
+@[expose] public section
 open Finset Filter
 noncomputable section
 namespace ExactGaps.Fixed
@@ -274,7 +278,7 @@ lemma expect_attach {α : Type} (t : Finset α) (f : α → ℝ) :
 lemma prod_bound' {A : Type} {E : Finset A} {f : A → ℝ} {B : ℝ} (h : ∀ i ∈ E, |f i| ≤ B) :
     |∏ i ∈ E, f i| ≤ B ^ E.card := by
   rw [abs_prod,←prod_const]
-  exact prod_le_prod (fun _ _ => abs_nonneg _) h
+  exact prod_le_prod₀ (fun _ _ => abs_nonneg _) h
 
 lemma mean_abs' {A : Type} {s : Finset A} (hne : s.Nonempty) {f : A → ℝ} {B : ℝ}
     (h : ∀ a ∈ s, |f a| ≤ B) : |𝔼 a ∈ s, f a| ≤ B :=
@@ -399,7 +403,7 @@ lemma box {i : s.I} {C : Finset A} (hc : C.card = s.l) (hi : ∀ a ∈ C, r.band
   let P := fun a : C => ↥(r.pool a)
   let q := fun (a : C) (p : P a) => p.val
   let F := fun (a : C) (p : P a) => f (q a p)
-  haveI : ∀ a, Nonempty (P a) := fun a => (r.nonempty _).to_subtype
+  have : ∀ a, Nonempty (P a) := fun a => (r.nonempty _).to_subtype
   have hq : Function.Injective (Sigma.uncurry q) := by
     rintro ⟨a,p⟩ ⟨b,t⟩ h
     change p.val = t.val at h
