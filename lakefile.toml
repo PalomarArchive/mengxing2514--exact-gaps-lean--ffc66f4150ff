@@ -10,4 +10,3 @@ rev = "fabf563a7c95a166b8d7b6efca11c8b4dc9d911f"
 [[lean_lib]]
 name = "ExactGaps"
 roots = ["ExactGaps","FCPrime","FCBox","FCDistribution","FCMatching","FCPools","FixedCover","CheckFixedCover","GapWitnesses","SplitSupply","TranslatedCover","GapCount","SmallFactors","ThinCover","VaryingScale","GrowingGaps","Quantitative","Erdos222","AuditFull"]
-globs = ["CheckFixedCover", "AuditFull"]
