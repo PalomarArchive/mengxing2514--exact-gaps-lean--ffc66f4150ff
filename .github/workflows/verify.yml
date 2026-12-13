@@ -1,0 +1,53 @@
+name: Verify Lean proofs
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      MATHLIB_CACHE_GET_URL: https://cache.mathlib.org/mathlib4
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
+        with:
+          auto-config: "false"
+          use-mathlib-cache: "true"
+          use-github-cache: "false"
+          build: "false"
+          test: "false"
+          lint: "false"
+      - name: Build the proofs and the audit
+        run: lake --wfail build ExactGaps
+      - name: Verify axiom reports for the declared results
+        shell: bash
+        run: |
+          set -eo pipefail
+          lake env lean -j1 -DwarningAsError=true AuditFull.lean | tee "$RUNNER_TEMP/lean-audit.txt"
+          python3 - "$RUNNER_TEMP/lean-audit.txt" <<'PY'
+          from pathlib import Path
+          import re, sys
+          requested = set(re.findall(r"^#print axioms (\S+)", Path("AuditFull.lean").read_text(), re.M))
+          actual = {}
+          for line in Path(sys.argv[1]).read_text().splitlines():
+              match = re.fullmatch(r"'([^']+)' depends on axioms: \[([^\]]*)\]", line)
+              if match:
+                  actual[match[1]] = set(match[2].split(", "))
+          if len(requested) != 21 or actual.keys() != requested:
+              sys.exit(f"Incomplete audit: {requested ^ actual.keys()} ({len(actual)} results)")
+          for decl, axioms in actual.items():
+              extra = axioms - {"propext", "Classical.choice", "Quot.sound"}
+              if extra:
+                  sys.exit(f"{decl} has unexpected axioms: {extra}")
+          print(f"Verified {len(actual)} declarations.")
+          PY

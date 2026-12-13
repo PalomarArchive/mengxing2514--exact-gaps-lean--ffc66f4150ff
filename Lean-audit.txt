@@ -1,0 +1,83 @@
+def ExactGaps.TwoSquares : ℕ → Prop :=
+fun n => ∃ x y, n = x ^ 2 + y ^ 2
+def ExactGaps.Gap : ℕ → ℕ → Prop :=
+fun a b => a < b ∧ TwoSquares a ∧ TwoSquares b ∧ ∀ (m : ℕ), a < m → m < b → ¬TwoSquares m
+def ExactGaps.realPairs : ℝ → Finset (ℕ × ℕ) :=
+fun X => {p ∈ Finset.range (⌊X⌋₊ + 1) ×ˢ Finset.range (⌊X⌋₊ + 1) | X / 2 < ↑p.1 ∧ ↑p.2 < X ∧ Gap p.1 p.2}
+def ExactGaps.maxGapReal : ℝ → ℕ :=
+fun X => (realPairs X).sup fun p => p.2 - p.1
+def ExactGaps.longPairs : ℝ → ℝ → Finset (ℕ × ℕ) :=
+fun X T => {p ∈ realPairs X | T < ↑p.2 - ↑p.1}
+def ExactGaps.logThree : ℝ → ℝ :=
+fun x => Real.log (Real.log (Real.log x))
+def ExactGaps.Fast.fullScale : ℝ → ℝ :=
+fun X => Real.log X * logThree X / √(Real.log (logThree X))
+def ExactGaps.Fast.LinearCover : ℝ → Prop :=
+fun c =>
+  ∀ᶠ (X : ℕ) in atTop,
+    ∀ (y M : ℕ),
+      Odd M →
+        Real.log ↑M ≤ Real.log ↑X / 8 →
+          ∀ (S : Finset ℕ),
+            (∀ t ∈ S, 0 < t ∧ ↑t ≤ c * logThree ↑X * Real.log ↑X) →
+              ↑S.card * Real.log (Real.log ↑X) ≤ c * logThree ↑X * Real.log ↑X →
+                ∃ n,
+                  2 * X + 3 * y < 3 * n ∧
+                    4 * n < 3 * X + 4 * y ∧ 4 * n ≡ 1 [MOD M] ∧ ∀ t ∈ S, ∃ q, Inert q ∧ q ∣ n - t ∧ ¬q ^ 2 ∣ n - t
+ExactGaps.fixedCover : FixedCover
+ExactGaps.superlog : Tendsto (fun X => ↑(maxGap X) / Real.log ↑X) atTop atTop
+ExactGaps.superlog_real : Tendsto (fun X => ↑(maxGapReal X) / Real.log X) atTop atTop
+ExactGaps.erdos222_superlog (C : ℝ) :
+  ∀ᶠ (X : ℝ) in atTop,
+    ∃ a b,
+      X / 2 < ↑a ∧
+        a < b ∧
+          ↑b < X ∧
+            (∃ i j, ↑a = i ^ 2 + j ^ 2) ∧
+              (∃ i j, ↑b = i ^ 2 + j ^ 2) ∧
+                (∀ (m : ℕ), a < m → m < b → ∀ (i j : ℤ), ↑m ≠ i ^ 2 + j ^ 2) ∧ C * Real.log X < ↑b - ↑a
+ExactGaps.many_superlog (C ε : ℝ) (hε : 0 < ε) : ∀ᶠ (X : ℝ) in atTop, X ^ (1 - ε) ≤ ↑(longPairs X (C * Real.log X)).card
+ExactGaps.many_quantitative (ε : ℝ) (hε : 0 < ε) (hε' : ε ≤ 1) :
+  ∀ᶠ (X : ℝ) in atTop, X ^ (1 - ε) ≤ ↑(longPairs X (ε * gapScale X / 120000000000)).card
+ExactGaps.maximum_quantitative : ∀ᶠ (X : ℝ) in atTop, gapScale X / 120000000000 < ↑(maxGapReal X)
+ExactGaps.Fast.distribution : Fast.Distribution
+ExactGaps.linear_cover_numeric : Fast.LinearCover (1 / 17000)
+ExactGaps.uniform_windows :
+  ∀ᶠ (Y : ℕ) in atTop,
+    ∀ (y : ℕ), ∃ n d, y + d ≤ n ∧ n < y + Y ∧ 0 < d ∧ Fast.fullScale ↑Y / 299600 < ↑d ∧ EmptyInterior n d
+ExactGaps.many_full_rate (ε : ℝ) (hε : 0 < ε) (hε' : ε ≤ 1) :
+  ∀ᶠ (X : ℝ) in atTop, X ^ (1 - ε) ≤ ↑(longPairs X (ε * Fast.fullScale X / 300000)).card
+ExactGaps.maximum_full_rate : ∀ᶠ (X : ℝ) in atTop, Fast.fullScale X / 300000 < ↑(maxGapReal X)
+ExactGaps.erdos222_full_rate :
+  ∀ᶠ (X : ℝ) in atTop,
+    ∃ a b,
+      X / 2 < ↑a ∧
+        a < b ∧
+          ↑b < X ∧
+            (∃ i j, ↑a = i ^ 2 + j ^ 2) ∧
+              (∃ i j, ↑b = i ^ 2 + j ^ 2) ∧
+                (∀ (m : ℕ), a < m → m < b → ∀ (i j : ℤ), ↑m ≠ i ^ 2 + j ^ 2) ∧
+                  Real.log X * Real.log (Real.log (Real.log X)) / √(Real.log (Real.log (Real.log (Real.log X)))) /
+                      300000 <
+                    ↑b - ↑a
+'ExactGaps.fixedCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactGaps.superlog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactGaps.superlog_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactGaps.erdos222_superlog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactGaps.many_superlog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactGaps.many_quantitative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactGaps.maximum_quantitative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactGaps.Fast.Rack.near_second_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactGaps.Fast.rare_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactGaps.Fast.cancel_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactGaps.Fast.weighted_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactGaps.Fast.shiftCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactGaps.Fast.heavy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactGaps.Fast.distribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactGaps.Fast.sharp_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactGaps.linear_cover_numeric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactGaps.uniform_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactGaps.Fast.count_from_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactGaps.many_full_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactGaps.maximum_full_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactGaps.erdos222_full_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
