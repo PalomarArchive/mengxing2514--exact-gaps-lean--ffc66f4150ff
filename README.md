@@ -1,11 +1,13 @@
 # Prescribing gaps between sums of two squares
 
-Wenxuan Chen · [ORCID 0009-0007-1108-7147](https://orcid.org/0009-0007-1108-7147) · [Paper on Hexagon](https://hexagonmath.org/2612.01536) · [Verification runs](https://github.com/mengxing2514/exact-gaps-lean/actions/workflows/verify.yml)
+Wenxuan Chen · [ORCID 0009-0007-1108-7147](https://orcid.org/0009-0007-1108-7147) · [Hexagon record](https://hexagonmath.org/2612.01536) · [Verification runs](https://github.com/mengxing2514/exact-gaps-lean/actions/workflows/verify.yml)
 
-This repository proves the quantitative lower bound in Corollary 2 of
-[the paper, version 1](https://hexagonmath.org/2612.01536v1) in Lean 4.
-It also counts long gaps and constructs empty intervals at arbitrary locations.
-These statements concern the lower bound in [Erdős problem 222](https://www.erdosproblems.com/222).
+The reference for the statements below is **version 2 of the manuscript
+(14 December 2026)**. Section 8, Theorem 8 counts long gaps and gives the
+explicit lower bound in Corollary 2. Section 8 links to the
+[original Lean 4.31 proof](https://github.com/mengxing2514/exact-gaps-lean/tree/b9a83b1db601e47357a94399151bf073b7e45744).
+This comparison uses the [Lean 4.36 port](https://github.com/mengxing2514/exact-gaps-lean/tree/29110cb4838488837d1bdaa09e5d530bfe597ab5).
+The bounds concern [Erdős problem 222](https://www.erdosproblems.com/222).
 
 ## The verified statements
 
@@ -41,7 +43,7 @@ Start with [Erdos222.lean](Erdos222.lean). Names below are in the `ExactGaps` na
 
 **Scope.** The formal argument proves the maximum gap bound independently of the paper's endpoint sieve. Theorem 1 prescribes every exact gap in a range and includes primitivity conditions. Those assertions and the full generality of Theorem 3 have paper proofs. The optimal order of the maximum gap is open.
 
-The [original companion files](https://github.com/mengxing2514/exact-gaps-lean/tree/02a88cd3b0cd4c484ef0343fc79373d97f230c29) document the portion checked for [version 1](https://hexagonmath.org/2612.01536v1). In particular, `superlog_of_fixedCover` takes a hypothesis which `fixedCover` now proves. The conditional calculation `fork_final` is separate from the proof of `erdos222_full_rate`.
+The [original companion files](https://github.com/mengxing2514/exact-gaps-lean/tree/02a88cd3b0cd4c484ef0343fc79373d97f230c29) included `superlog_of_fixedCover` with a hypothesis which `fixedCover` now proves. The conditional calculation `fork_final` is separate from the proof of `erdos222_full_rate`.
 
 ## Statements for Palomar
 
