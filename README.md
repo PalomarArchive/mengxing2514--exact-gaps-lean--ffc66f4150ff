@@ -2,12 +2,15 @@
 
 Wenxuan Chen · [ORCID 0009-0007-1108-7147](https://orcid.org/0009-0007-1108-7147) · [Hexagon record](https://hexagonmath.org/2612.01536) · [Verification runs](https://github.com/mengxing2514/exact-gaps-lean/actions/workflows/verify.yml)
 
-The reference for the statements below is **version 2 of the manuscript
-(14 December 2026)**. Section 8, Theorem 8 counts long gaps and gives the
-explicit lower bound in Corollary 2. Section 8 links to the
-[original Lean 4.31 proof](https://github.com/mengxing2514/exact-gaps-lean/tree/b9a83b1db601e47357a94399151bf073b7e45744).
-This comparison uses the [Lean 4.36 port](https://github.com/mengxing2514/exact-gaps-lean/tree/29110cb4838488837d1bdaa09e5d530bfe597ab5).
-The bounds concern [Erdős problem 222](https://www.erdosproblems.com/222).
+The lower bound in Corollary 2 of [Hexagon v1](https://hexagonmath.org/2612.01536v1)
+concerns [Erdős problem 222](https://www.erdosproblems.com/222). We prove it
+with an explicit constant and formalize Proposition 4 for natural cutoffs.
+
+The [Lean 4.36 proof](https://github.com/mengxing2514/exact-gaps-lean/blob/29110cb4838488837d1bdaa09e5d530bfe597ab5/Erdos222.lean)
+also counts long gaps and constructs empty intervals in translated windows.
+These additional results are described in Section 8 of the author's v2 manuscript
+(14 December 2026). Theorem 8 there gives the count and explicit maximum bound.
+That section cites the [earlier Lean 4.31 proof](https://github.com/mengxing2514/exact-gaps-lean/tree/b9a83b1db601e47357a94399151bf073b7e45744).
 
 ## The verified statements
 
