@@ -54,7 +54,10 @@ sources:
 related_formalizations:
   - id: "https://github.com/mengxing2514/exact-gaps-lean/tree/29110cb4838488837d1bdaa09e5d530bfe597ab5"
     relationship: builds-on
-    note: "Lean 4.36 proof base for this comparison. The ten solution statements and their proofs are unchanged."
+    note: >-
+      This is the Lean 4.36 proof base. Nine declarations are compared directly.
+      Solution.lean expands the growing cover statement and proves it by
+      applying linear_cover_numeric without any additional hypotheses.
   - id: "https://github.com/mengxing2514/exact-gaps-lean/tree/02a88cd3b0cd4c484ef0343fc79373d97f230c29"
     relationship: builds-on
     note: >-
@@ -127,5 +130,5 @@ alignment:
       lean: [uniform_windows, Fast.count_from_windows]
     - source: "Hexagon v1, Proposition 4 for natural cutoffs in FixedCover.lean"
       lean: [fixedCover]
-    - source: "TranslatedCover.lean and Erdos222.lean, extensions to translates and growing budgets"
-      lean: [Fixed.translated, linear_cover_numeric]
+    - source: "TranslatedCover.lean and Solution.lean, the latter restating linear_cover_numeric from Erdos222.lean"
+      lean: [Fixed.translated, translated_growing_cover]

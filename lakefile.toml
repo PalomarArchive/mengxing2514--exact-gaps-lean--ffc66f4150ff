@@ -9,7 +9,7 @@ rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 
 [[lean_lib]]
 name = "ExactGaps"
-roots = ["ExactGaps","FCPrime","FCBox","FCDistribution","FCMatching","FCPools","FixedCover","CheckFixedCover","GapWitnesses","SplitSupply","TranslatedCover","GapCount","SmallFactors","ThinCover","VaryingScale","GrowingGaps","Quantitative","Erdos222","AuditFull"]
+roots = ["ExactGaps","FCPrime","FCBox","FCDistribution","FCMatching","FCPools","FixedCover","CheckFixedCover","GapWitnesses","SplitSupply","TranslatedCover","GapCount","SmallFactors","ThinCover","VaryingScale","GrowingGaps","Quantitative","Erdos222","AuditFull","Solution"]
 
 [[lean_lib]]
 name = "Challenge"

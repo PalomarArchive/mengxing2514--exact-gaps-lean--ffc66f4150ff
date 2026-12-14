@@ -52,8 +52,10 @@ The [original companion files](https://github.com/mengxing2514/exact-gaps-lean/t
 [Challenge.lean](Challenge.lean) states ten results using Mathlib alone. Read
 `erdos222_full_rate` first for the complete statement in integer coordinates.
 The deliberate `sorry` placeholders in this file mark the statements to compare.
-[Erdos222.lean](Erdos222.lean) serves as the solution module and brings in all
-26 proof modules, including itself. Its import graph excludes the challenge.
+[Solution.lean](Solution.lean) imports all 26 original proof modules via
+[Erdos222.lean](Erdos222.lean). It uses nine results directly and restates
+`linear_cover_numeric` with its full quantifiers as `translated_growing_cover`.
+The proof of this last statement is the original theorem itself.
 [comparator.json](comparator.json) selects the following results in the
 `ExactGaps` namespace.
 
@@ -62,7 +64,7 @@ The deliberate `sorry` placeholders in this file mark the statements to compare.
 | Consecutive endpoints, the dyadic maximum and the pair count | `erdos222_full_rate`, `maximum_full_rate`, `many_full_rate` |
 | Divergence of the maximum divided by log X and a count above any fixed multiple of log X | `superlog_real`, `many_superlog` |
 | Empty intervals in every translate and a general implication from windows to pair counts | `uniform_windows`, `Fast.count_from_windows` |
-| Proposition 4 for natural cutoffs, its translated version and a growing shift budget | `fixedCover`, `Fixed.translated`, `linear_cover_numeric` |
+| Proposition 4 for natural cutoffs, its translated version and a growing shift budget | `fixedCover`, `Fixed.translated`, `translated_growing_cover` |
 
 For the window implication, assume a uniform empty interval of length greater
 than $cF(Y)$ in each sufficiently long window. For every $0 < \beta < c$ and
@@ -97,7 +99,7 @@ lake env lean -j1 -DwarningAsError=true CheckFixedCover.lean
 lake env lean -j1 -DwarningAsError=true AuditFull.lean
 ```
 
-The [GitHub Actions workflow](.github/workflows/verify.yml) limits the cache download to the Mathlib modules imported by the proofs and their dependencies. It builds all 28 project modules, then compares both axiom reports with the reference outputs.
+The [GitHub Actions workflow](.github/workflows/verify.yml) limits the cache download to the Mathlib modules imported by the project and their dependencies. It builds the 26 proof modules, the solution and the two audits, then compares both axiom reports with the reference outputs.
 
 | Audit | Coverage | Reference output |
 | --- | --- | --- |

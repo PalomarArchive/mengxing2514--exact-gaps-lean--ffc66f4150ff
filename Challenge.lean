@@ -17,7 +17,7 @@ The first statement writes out the endpoints, adjacency and length bound using
 only standard mathematical symbols. All logarithms are natural. The scales
 below are used only for sufficiently large arguments.
 
-The proofs of these ten declarations are imported by or given in Erdos222.
+The solution module imports Erdos222 and states the growing bound explicitly.
 This module states the claims independently for comparison.
 -/
 
@@ -138,21 +138,16 @@ theorem Fixed.translated (K : ℝ) (hK : 0 < K) :
       ∀ t ∈ S, ∃ q, Inert q ∧ q ∣ n-t ∧ ¬q^2 ∣ n-t := by
   sorry
 
-namespace Fast
-
-/-- Translated covering with the growing coefficient K = c log log log X.
-The size constraint and the upper bound on individual shifts both use K. -/
-def LinearCover (c : ℝ) : Prop :=
-  ∀ᶠ X : ℕ in atTop, ∀ y M : ℕ, Odd M → Real.log M ≤ Real.log X / 8 →
-    ∀ S : Finset ℕ, (∀ t ∈ S, 0 < t ∧ (t : ℝ) ≤ c * logThree X * Real.log X) →
-      (S.card : ℝ) * Real.log (Real.log X) ≤ c * logThree X * Real.log X →
-      ∃ n : ℕ, 2 * X + 3 * y < 3 * n ∧ 4 * n < 3 * X + 4 * y ∧ 4 * n ≡ 1 [MOD M] ∧
-        ∀ t ∈ S, ∃ q, Inert q ∧ q ∣ n - t ∧ ¬q ^ 2 ∣ n - t
-
-end Fast
-
-/-- The growing coefficient can be taken to be (log log log X)/17000. -/
-theorem linear_cover_numeric : Fast.LinearCover (1/17000) := by
+/-- Uniform covering in every translate with K = (log log log X)/17000.
+Both the size constraint and the bound on individual shifts use this K. -/
+theorem translated_growing_cover :
+    ∀ᶠ X : ℕ in atTop,
+      let K : ℝ := (1 / 17000) * logThree X
+      ∀ y M : ℕ, Odd M → Real.log M ≤ Real.log X / 8 →
+        ∀ S : Finset ℕ, (∀ t ∈ S, 0 < t ∧ (t : ℝ) ≤ K * Real.log X) →
+          (S.card : ℝ) * Real.log (Real.log X) ≤ K * Real.log X →
+          ∃ n : ℕ, 2 * X + 3 * y < 3 * n ∧ 4 * n < 3 * X + 4 * y ∧ 4 * n ≡ 1 [MOD M] ∧
+            ∀ t ∈ S, ∃ q, Inert q ∧ q ∣ n - t ∧ ¬q ^ 2 ∣ n - t := by
   sorry
 
 end ExactGaps
