@@ -28,19 +28,11 @@ sources:
     location: "https://hexagonmath.org/2612.01536v1"
     relationship: formalizes
     note: >-
-      Corollary 2 gives the order of the lower bound and the divergence
-      result. Proposition 4 is formalized for natural cutoffs. The explicit
-      constant, translated windows and pair counts extend these statements.
-  - title: "Prescribing gaps between sums of two squares (author's v2 manuscript)"
-    authors: ["Wenxuan Chen"]
-    type: paper
-    location: "14 December 2026, Section 8, Theorem 8 and the paragraph on empty intervals."
-    relationship: other
-    note: >-
-      This section describes the separate Lean argument and cites its 4.31
-      version. The count and the explicit maximum bound can be inspected
-      directly in the public Lean 4.36 source at
-      https://github.com/mengxing2514/exact-gaps-lean/blob/29110cb4838488837d1bdaa09e5d530bfe597ab5/Erdos222.lean.
+      We prove the lower bound and divergence in Corollary 2 and the
+      natural cutoff case of Proposition 4. The explicit constant, uniform
+      translated windows and long gap counts are additional results of
+      the Lean development. Their statements and proofs are available in
+      the pinned Lean 4.36 version listed under related_formalizations.
   - title: "Erdős Problem 222"
     type: other
     location: "https://www.erdosproblems.com/222"
@@ -104,10 +96,10 @@ automation:
 
 fidelity:
   divergences: >-
-    In Section 8 the v2 manuscript illustrates the counting step with the prime
-    number theorem in progressions. Lean instead uses finite prime supply
-    estimates and a choice of powers for the window length. Both give the
-    bound in Theorem 8. The cutoff for Proposition 4 is a natural number.
+    The Lean proof of Corollary 2 uses translated empty intervals and finite
+    prime supply estimates. It establishes a length threshold independently
+    of the endpoint sieve in Theorem 1. The cutoff for Proposition 4 is a
+    natural number.
     The maximum and pair counts use real cutoffs and an open dyadic interval.
     The length threshold depends on ε for the count. The count does not prescribe
     individual lengths or primitive representations. Empty windows impose
@@ -125,13 +117,15 @@ review:
 alignment:
   namespace: ExactGaps
   statements:
-    - source: "Hexagon v1, Corollary 2, with the explicit constant in the v2 manuscript"
+    - source: "Hexagon v1, Corollary 2, with explicit bounds in Erdos222.lean and divergence in GapWitnesses.lean"
       lean: [erdos222_full_rate, maximum_full_rate, superlog_real]
-    - source: "Erdos222.lean, pair count recorded in the v2 manuscript, Section 8, Theorem 8"
+    - source: "Erdos222.lean, count of pairs exceeding the quantitative threshold"
       lean: [many_full_rate]
-    - source: "Companion result for a fixed multiple of log X"
+    - source: "GapCount.lean, count above a fixed multiple of log X"
       lean: [many_superlog]
-    - source: "Translated windows from the v2 manuscript, Section 8, and a general form of the counting implication"
+    - source: "Erdos222.lean and Erdos222/Windows.lean, uniform windows and the general counting implication"
       lean: [uniform_windows, Fast.count_from_windows]
-    - source: "Hexagon v1, Proposition 4 for natural cutoffs, and extensions to translates and growing budgets"
-      lean: [fixedCover, Fixed.translated, linear_cover_numeric]
+    - source: "Hexagon v1, Proposition 4 for natural cutoffs in FixedCover.lean"
+      lean: [fixedCover]
+    - source: "TranslatedCover.lean and Erdos222.lean, extensions to translates and growing budgets"
+      lean: [Fixed.translated, linear_cover_numeric]
