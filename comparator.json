@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Erdos222",
+  "theorem_names": [
+    "ExactGaps.erdos222_full_rate",
+    "ExactGaps.maximum_full_rate",
+    "ExactGaps.many_full_rate",
+    "ExactGaps.superlog_real",
+    "ExactGaps.many_superlog",
+    "ExactGaps.uniform_windows",
+    "ExactGaps.Fast.count_from_windows",
+    "ExactGaps.fixedCover",
+    "ExactGaps.Fixed.translated",
+    "ExactGaps.linear_cover_numeric"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

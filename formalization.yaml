@@ -1,0 +1,121 @@
+version: "v0.4"
+
+project:
+  name: "Long gaps between consecutive sums of two squares"
+  description: >-
+    Let F(X) = log X · log₃ X / √(log₄ X), with iterated natural logarithms.
+    For every sufficiently large real X, the maximum gap between consecutive
+    sums of two squares in (X/2, X) exceeds F(X)/300000. For each fixed
+    0 < ε ≤ 1, at least X^(1−ε) distinct consecutive pairs have gaps exceeding
+    ε F(X)/300000 once X is sufficiently large in terms of ε. Lengths may
+    repeat. We also prove simultaneous divisibility estimates for a finite
+    set of shifts, construct empty intervals in every sufficiently long
+    translated window and derive a general counting implication from such
+    intervals.
+  authors: ["Wenxuan Chen"]
+  responsible_maintainers: ["Wenxuan Chen"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11N25", "11E25"]
+
+sources:
+  - title: "Prescribing gaps between sums of two squares"
+    authors: ["Wenxuan Chen"]
+    type: paper
+    id: "hexagon:2612.01536v1"
+    location: "https://hexagonmath.org/2612.01536v1"
+    relationship: formalizes
+    note: >-
+      Corollary 2 and the natural cutoff case of Proposition 4. The formal
+      proof of the gap bound gives an explicit constant and counts long gaps
+      by a separate argument using translated windows. Neither the prescribed
+      lengths of Theorem 1 nor the full distribution claim of Theorem 3
+      is asserted here.
+  - title: "Erdős Problem 222"
+    type: other
+    location: "https://www.erdosproblems.com/222"
+    contributors:
+      - name: "Paul Erdős"
+        role: problem proposer
+      - name: "Thomas F. Bloom"
+        role: editor of Erdős Problems
+    relationship: background
+    note: "The maximum gap problem motivates the lower bound. Its optimal order remains open."
+  - title: "Longer gaps between values of binary quadratic forms"
+    authors: ["Rainer Dietmann", "Christian Elsholtz", "Alexander Kalmynin", "Sergei Konyagin", "James Maynard"]
+    type: paper
+    id: "doi:10.1093/imrn/rnac130"
+    location: "https://doi.org/10.1093/imrn/rnac130"
+    relationship: background
+    note: "Theorem 1 supplies historical context for the scale of large gaps."
+
+related_formalizations:
+  - id: "https://github.com/mengxing2514/exact-gaps-lean/tree/02a88cd3b0cd4c484ef0343fc79373d97f230c29"
+    relationship: builds-on
+    note: >-
+      The first companion included the implication from FixedCover.
+      The current development proves that premise and obtains quantitative bounds.
+  - id: "https://github.com/mengxing2514/exact-gaps-lean/tree/b9a83b1db601e47357a94399151bf073b7e45744"
+    relationship: builds-on
+    note: "Earlier Lean 4.31 version of the quantitative proof in this repository, ported to Lean 4.36."
+
+status:
+  scope: >-
+    Ten theorems cover the dyadic maximum, multiplicity of long gaps, uniform
+    empty intervals, the implication from windows to counts, and fixed and
+    growing covering bounds. The counting implication states its window
+    hypothesis explicitly. The numerical conclusions have unconditional proofs.
+    The auxiliary fork recurrence calculation is separate.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Codex assisted with mathematical arguments, Lean proof development,
+        compilation, axiom audits and documentation using Lean, Lake and Mathlib.
+    - method: agent
+      models: ["GPT-6 family"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Codex prepared the independent statements, metadata and workflow,
+        and compared the claims with the source statements.
+  notes: >-
+    The author directed the research and selected the scope of the formalization.
+    The model list records the known development and packaging tools.
+    A complete model history for earlier exploratory work is unavailable.
+
+fidelity:
+  divergences: >-
+    The cutoff for Proposition 4 is a natural number. The maximum and pair
+    counts use real cutoffs and an open dyadic interval. The constants in the
+    length threshold depend on ε for the count. The count does not prescribe
+    individual lengths or primitive representations. Empty windows impose
+    no condition on either endpoint. The covering theorems give existence
+    in the specified congruence class, without the full weighted asymptotic
+    or distinct prime assignment of Theorem 3. No claim of optimality is made.
+
+review:
+  status: self-assessed
+  notes: >-
+    Lean compilation and axiom audits check the formal development.
+    The author and tools involved in preparing the project are not presented
+    as independent referees. No independent human review is claimed.
+
+alignment:
+  namespace: ExactGaps
+  statements:
+    - source: "Corollary 2, explicit bound and integer witnesses"
+      lean: [erdos222_full_rate, maximum_full_rate, superlog_real]
+    - source: "Counts of pairs above the length threshold"
+      lean: [many_full_rate, many_superlog]
+    - source: "Uniform empty intervals and their counting consequence"
+      lean: [uniform_windows, Fast.count_from_windows]
+    - source: "Proposition 4 for natural cutoffs and its translated extensions"
+      lean: [fixedCover, Fixed.translated, linear_cover_numeric]

@@ -2,7 +2,10 @@
 
 Wenxuan Chen · [ORCID 0009-0007-1108-7147](https://orcid.org/0009-0007-1108-7147) · [Paper on Hexagon](https://hexagonmath.org/2612.01536) · [Verification runs](https://github.com/mengxing2514/exact-gaps-lean/actions/workflows/verify.yml)
 
-This repository contains a Lean 4 proof of the quantitative lower bound in Corollary 2 of the paper, a count of long gaps and a result for intervals at arbitrary locations. These statements concern the lower bound in [Erdős problem 222](https://www.erdosproblems.com/222).
+This repository proves the quantitative lower bound in Corollary 2 of
+[the paper, version 1](https://hexagonmath.org/2612.01536v1) in Lean 4.
+It also counts long gaps and constructs empty intervals at arbitrary locations.
+These statements concern the lower bound in [Erdős problem 222](https://www.erdosproblems.com/222).
 
 ## The verified statements
 
@@ -40,6 +43,43 @@ Start with [Erdos222.lean](Erdos222.lean). Names below are in the `ExactGaps` na
 
 The [original companion files](https://github.com/mengxing2514/exact-gaps-lean/tree/02a88cd3b0cd4c484ef0343fc79373d97f230c29) document the portion checked for [version 1](https://hexagonmath.org/2612.01536v1). In particular, `superlog_of_fixedCover` takes a hypothesis which `fixedCover` now proves. The conditional calculation `fork_final` is separate from the proof of `erdos222_full_rate`.
 
+## Statements for Palomar
+
+[Challenge.lean](Challenge.lean) states ten results using Mathlib alone. Read
+`erdos222_full_rate` first for the complete statement in integer coordinates.
+The deliberate `sorry` placeholders in this file mark the statements to compare.
+[Erdos222.lean](Erdos222.lean) serves as the solution module and brings in all
+26 proof modules, including itself. Its import graph excludes the challenge.
+[comparator.json](comparator.json) selects the following results in the
+`ExactGaps` namespace.
+
+| Result | Declarations |
+| --- | --- |
+| Consecutive endpoints, the dyadic maximum and the pair count | `erdos222_full_rate`, `maximum_full_rate`, `many_full_rate` |
+| Divergence of the maximum divided by log X and a count above any fixed multiple of log X | `superlog_real`, `many_superlog` |
+| Empty intervals in every translate and a general implication from windows to pair counts | `uniform_windows`, `Fast.count_from_windows` |
+| Proposition 4 for natural cutoffs, its translated version and a growing shift budget | `fixedCover`, `Fixed.translated`, `linear_cover_numeric` |
+
+For the window implication, assume a uniform empty interval of length greater
+than $cF(Y)$ in each sufficiently long window. For every $0 < \beta < c$ and
+$0 < \varepsilon \le 1$, the resulting count is at least $X^{1-\varepsilon}$
+above $\beta\varepsilon F(X)$. The unconditional proof uses $c=1/299600$ and
+$\beta=1/300000$.
+
+In the covering results the shift set $S$ consists of positive integers at
+most $K\log X$ with $|S|\log_2 X\le K\log X$. Given odd $M\le X^{1/8}$,
+one finds $n$ in $(2X/3,3X/4)$ with $4n\equiv1\pmod M$ such that each
+$n-s$ has a prime factor congruent to 3 modulo 4 of valuation exactly one.
+The translated results allow any nonnegative integer shift of the search
+interval. The last result takes $K=(\log_3 X)/17000$.
+
+[formalization.yaml](formalization.yaml) records the sources, use of automation,
+scope and limitations. The [Palomar workflow](.github/workflows/palomar.yml)
+runs the official full mechanical preflight on pushes to `palomar/**` and
+supports manual dispatch. Read the mechanical report for the exact commit
+tested. Submitting to the registry and registering a result are separate
+actions outside this workflow.
+
 ## Reproduce the verification
 
 This release uses **Lean 4.36.0** and [Mathlib v4.36.0](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842). The files `lean-toolchain`, `lakefile.toml` and `lake-manifest.json` pin the compiler and dependencies. The [Lean 4.31.0 release](https://github.com/mengxing2514/exact-gaps-lean/releases/tag/quantitative-gaps-2026-12-14) preserves the earlier proof of the same bounds.
@@ -63,3 +103,9 @@ The [GitHub Actions workflow](.github/workflows/verify.yml) limits the cache dow
 The two reports share `fixedCover` and `superlog`, giving **45 distinct declarations**. The reported axioms are `propext`, `Classical.choice` and `Quot.sound`. Both audits also check explicit theorem statements because hypotheses in a statement do not appear in an axiom list.
 
 OpenAI Codex assisted in developing the mathematical arguments, writing and checking the Lean proofs, and preparing this documentation.
+
+## License
+
+Copyright 2026 Wenxuan Chen. The repository is licensed under the
+[Apache License, Version 2.0](LICENSE). The cited paper and external
+dependencies have their own terms.
